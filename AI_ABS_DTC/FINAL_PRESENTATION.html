@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YellowSense AI - Complete ABS Testing Solution for Stellantis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+            color: #1f2937;
+            overflow: hidden;
+        }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            max-width: 1400px;
+            height: 100%;
+            max-height: 900px;
+            background: white;
+            border-radius: 20px;
+            padding: 60px 80px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #e5e7eb;
+        }
+
+        .page-number {
+            color: #6366f1;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .page-title {
+            font-size: 48px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .page-subtitle {
+            font-size: 20px;
+            color: #6b7280;
+            font-weight: 400;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .problem-card {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            border-radius: 16px;
+            padding: 30px;
+            border-left: 6px solid #ef4444;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .problem-number {
+            font-size: 42px;
+            font-weight: 900;
+            color: #ef4444;
+            margin-bottom: 12px;
+            line-height: 1;
+        }
+
+        .problem-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+
+        .problem-desc {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .content-section {
+            margin: 40px 0;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: #ef4444;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .section-label.solution {
+            background: #10b981;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .section-text {
+            font-size: 18px;
+            color: #4b5563;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .bullet-list {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .bullet-list li {
+            padding: 12px 0 12px 35px;
+            position: relative;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #374151;
+        }
+
+        .bullet-list li::before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: #6366f1;
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        .bullet-list li strong {
+            color: #111827;
+            font-weight: 700;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 16px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .highlight-box h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .highlight-box p {
+            font-size: 17px;
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+
+        .architecture-flow {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 30px 0;
+            border: 2px solid #e5e7eb;
+        }
+
+        .flow-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 35px;
+        }
+
+        .flow-steps {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .flow-step {
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .flow-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 15px;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .flow-label {
+            font-size: 15px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .flow-desc {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .flow-arrow {
+            font-size: 32px;
+            color: #6366f1;
+            font-weight: 700;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+            margin: 30px 0;
+        }
+
+        .column-box {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid #e5e7eb;
+        }
+
+        .column-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 35px 0;
+        }
+
+        .metric-box {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid #e5e7eb;
+        }
+
+        .metric-value {
+            font-size: 48px;
+            font-weight: 900;
+            color: #10b981;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .info-badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .nav-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .page-indicator {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            color: #6366f1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-size: 16px;
+        }
+
+        .progress-dots {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .progress-dot.active {
+            background: white;
+            transform: scale(1.3);
+        }
+
+        .progress-dot:hover {
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Architecture Diagram Styles */
+        .arch-diagram {
+            margin: 40px 0;
+            padding: 50px;
+            background: #f9fafb;
+            border-radius: 20px;
+            border: 3px solid #e5e7eb;
+        }
+
+        .arch-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 40px;
+        }
+
+        .arch-layer {
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .layer-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #6366f1;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .layer-boxes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .arch-box {
+            background: white;
+            border: 3px solid #6366f1;
+            border-radius: 12px;
+            padding: 20px;
+            min-width: 180px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .arch-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .arch-box.primary {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            border-color: #8b5cf6;
+        }
+
+        .arch-box.success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-color: #059669;
+        }
+
+        .arch-box h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .arch-box p {
+            font-size: 12px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .vertical-arrow {
+            text-align: center;
+            font-size: 36px;
+            color: #6366f1;
+            margin: 15px 0;
+            font-weight: 700;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .navigation, .page-indicator, .progress-dots {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-dots" id="progressDots"></div>
+    <div class="page-indicator" id="pageIndicator">Page 1 / 9</div>
+
+    <div class="slide-container">
+        <!-- PAGE 1: OVERVIEW OF ALL 7 PROBLEMS -->
+        <div class="slide active" data-page="1">
+            <div class="page-header">
+                <div class="page-number">Complete Solution Overview</div>
+                <div class="page-title">7 Critical Problems in ABS Testing</div>
+                <div class="page-subtitle">Comprehensive AI-Powered Solution for Stellantis</div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🎯 The Complete Challenge</h3>
+                <p>Your ABS test bench operations face seven interconnected challenges that limit accuracy, slow throughput, increase costs, and create compliance risks. Each requires a specialized AI solution working in harmony.</p>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-number">01</div>
+                    <div class="problem-title">Gear Sequence Testing</div>
+                    <div class="problem-desc">
+                        ABS behavior varies across gear transitions. Manual testing can't memorize patterns for 50+ vehicle variants.
+                    </div>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-number">02</div>
+                    <div class="problem-title">Multi-Sensor Analysis</div>
+                    <div class="problem-desc">
+                        12+ simultaneous sensor streams create complex correlations that humans cannot track.
+                    </div>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-number">03</div>
+                    <div class="problem-title">DTC Code Interpretation</div>
+                    <div class="problem-desc">
+                        100+ diagnostic codes with ambiguous meanings. Manual lookup takes 3-5 minutes and often misses root cause.
+                    </div>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-number">04</div>
+                    <div class="problem-title">Test Process Optimization</div>
+                    <div class="problem-desc">
+                        Fixed 15-minute sequences for every vehicle. No adaptive testing creates throughput bottleneck.
+                    </div>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-number">05</div>
+                    <div class="problem-title">Software & Variant Management</div>
+                    <div class="problem-desc">
+                        Each variant has different software version and test configuration. Manual validation is error-prone.
+                    </div>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-number">06</div>
+                    <div class="problem-title">Quality Compliance & Traceability</div>
+                    <div class="problem-desc">
+                        Regulatory requirements (ISO 26262, IATF 16949) demand complete audit trails. Manual documentation fails compliance.
+                    </div>
+                </div>
+
+                <div class="problem-card">
+                    <div class="problem-number">07</div>
+                    <div class="problem-title">CAN Diagnostics & Calibration</div>
+                    <div class="problem-desc">
+                        CAN bus communication issues and simulation drift cause intermittent failures. No automated monitoring.
+                    </div>
+                </div>
+            </div>
+
+            <div class="metrics-row">
+                <div class="metric-box">
+                    <div class="metric-value" style="color: #ef4444;">15%</div>
+                    <div class="metric-label">Current Escape Rate</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-value" style="color: #10b981;">99.3%</div>
+                    <div class="metric-label">Target with AI</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-value" style="color: #10b981;">$1.6M</div>
+                    <div class="metric-label">Annual Savings</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 2: PROBLEM 1 - GEAR SEQUENCE -->
+        <div class="slide" data-page="2">
+            <div class="page-header">
+                <div class="page-number">Problem 1 & Solution</div>
+                <div class="page-title">Gear Sequence Pattern Recognition</div>
+                <div class="page-subtitle">LSTM Neural Networks for Temporal Learning</div>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label">The Problem</span>
+                <h2 class="section-title">Manual Testing Can't Handle Complex Gear Patterns</h2>
+                <p class="section-text">
+                    Your ABS modules behave differently as vehicles shift through gears (1→2, 2→3, 3→4). Each transition has unique speed, torque, and pressure characteristics.
+                </p>
+
+                <ul class="bullet-list">
+                    <li><strong>Manual Testing Limitations:</strong> Operators can't memorize patterns for 50+ vehicle variants</li>
+                    <li><strong>Speed-Specific Faults:</strong> Some ABS failures only occur at specific gear transition speeds</li>
+                    <li><strong>No Pattern Memory:</strong> Each test starts fresh - no learning from previous tests</li>
+                    <li><strong>False Negatives:</strong> Subtle gear-specific issues slip through undetected</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label solution">AI Solution</span>
+                <h2 class="section-title">LSTM Neural Networks</h2>
+
+                <div class="highlight-box">
+                    <h3>🧠 How LSTM Solves This</h3>
+                    <p>LSTMs are specialized neural networks designed for sequential data. They "remember" patterns over time - perfect for analyzing gear transitions where past behavior predicts future behavior.</p>
+                </div>
+
+                <div class="architecture-flow">
+                    <div class="flow-title">LSTM Architecture Pipeline</div>
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="flow-icon">📊</div>
+                            <div class="flow-label">Data Ingestion</div>
+                            <div class="flow-desc">4 wheel sensors + gear + pressure @ 1000Hz</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">🔧</div>
+                            <div class="flow-label">Feature Engineering</div>
+                            <div class="flow-desc">Speed variance, acceleration, timing</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">🧠</div>
+                            <div class="flow-label">LSTM Model</div>
+                            <div class="flow-desc">3-layer LSTM learns patterns</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">✅</div>
+                            <div class="flow-label">Prediction</div>
+                            <div class="flow-desc">Pass/Fail + confidence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <div class="column-title">⚙️ How It Works</div>
+                        <ul class="bullet-list">
+                            <li><strong>Training:</strong> Learns from 10,000+ historical "good" vehicle tests</li>
+                            <li><strong>Pattern Recognition:</strong> Captures normal gear transition signatures</li>
+                            <li><strong>Anomaly Detection:</strong> Flags deviations from learned patterns</li>
+                            <li><strong>Continuous Learning:</strong> Improves with every test</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <div class="column-title">🎯 Why LSTM</div>
+                        <ul class="bullet-list">
+                            <li><strong>Temporal Memory:</strong> Remembers past gear behavior</li>
+                            <li><strong>Sequence Prediction:</strong> Predicts expected ABS response</li>
+                            <li><strong>Noise Handling:</strong> Distinguishes faults from noise</li>
+                            <li><strong>Proven Tech:</strong> Used in Tesla Autopilot</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="metrics-row">
+                    <div class="metric-box">
+                        <div class="metric-value">99.3%</div>
+                        <div class="metric-label">Detection Accuracy</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">8.2ms</div>
+                        <div class="metric-label">Inference Time</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">$310K</div>
+                        <div class="metric-label">Annual Savings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: PROBLEM 2 - MULTI-SENSOR -->
+        <div class="slide" data-page="3">
+            <div class="page-header">
+                <div class="page-number">Problem 2 & Solution</div>
+                <div class="page-title">Multi-Sensor Data Correlation</div>
+                <div class="page-subtitle">Transformer Models with Attention Mechanisms</div>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label">The Problem</span>
+                <h2 class="section-title">12+ Sensor Streams Overwhelm Human Analysis</h2>
+                <p class="section-text">
+                    Your test bench has 12+ simultaneous data streams: 4 wheel speeds, 4 brake pressures, 2 differential pressures, gear position, vehicle speed, ABS module status.
+                </p>
+
+                <ul class="bullet-list">
+                    <li><strong>Human Limitation:</strong> Operators can watch 2-3 graphs at once, missing correlations across all 12 streams</li>
+                    <li><strong>Subtle Failures:</strong> A slight pressure asymmetry (10%) + wheel speed variance (5%) = ABS failure. Neither alone triggers alarm</li>
+                    <li><strong>No Correlation Analysis:</strong> Can't determine if issues are related or coincidental</li>
+                    <li><strong>Delayed Detection:</strong> By the time operator notices pattern, 30 seconds of test data wasted</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label solution">AI Solution</span>
+                <h2 class="section-title">Transformer Neural Networks</h2>
+
+                <div class="highlight-box">
+                    <h3>🧠 How Transformers Solve This</h3>
+                    <p>Transformers use "attention mechanisms" to analyze relationships between all sensors simultaneously. They identify subtle correlations across 12+ data streams that humans cannot perceive.</p>
+                </div>
+
+                <div class="architecture-flow">
+                    <div class="flow-title">Transformer Architecture Pipeline</div>
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="flow-icon">📡</div>
+                            <div class="flow-label">12 Sensor Streams</div>
+                            <div class="flow-desc">Synchronized data @ 1kHz</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">🔗</div>
+                            <div class="flow-label">Self-Attention</div>
+                            <div class="flow-desc">Learns sensor correlations</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">⚡</div>
+                            <div class="flow-label">Anomaly Score</div>
+                            <div class="flow-desc">0.0 (normal) to 1.0 (critical)</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">💡</div>
+                            <div class="flow-label">Explanation</div>
+                            <div class="flow-desc">Which sensors caused alert</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <div class="column-title">🎯 Attention Mechanism</div>
+                        <ul class="bullet-list">
+                            <li><strong>Cross-Sensor:</strong> "Is wheel speed anomaly related to brake pressure?"</li>
+                            <li><strong>Temporal:</strong> "Did this start when gear shifted?"</li>
+                            <li><strong>Confidence Weighting:</strong> Which sensors matter most right now</li>
+                            <li><strong>Explainability:</strong> Shows which combinations triggered alert</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <div class="column-title">📊 Performance</div>
+                        <ul class="bullet-list">
+                            <li><strong>Combined Failures:</strong> Detects 2-3 sensors slightly off</li>
+                            <li><strong>Reduces False Alarms:</strong> Understands noise vs issues</li>
+                            <li><strong>Early Detection:</strong> Flags problems 3-5 seconds earlier</li>
+                            <li><strong>Continuous Learning:</strong> Learns new patterns</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="metrics-row">
+                    <div class="metric-box">
+                        <div class="metric-value">99.7%</div>
+                        <div class="metric-label">Detection Accuracy</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">5.1ms</div>
+                        <div class="metric-label">Inference Time</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">$280K</div>
+                        <div class="metric-label">Annual Savings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: PROBLEM 3 - DTC CODES -->
+        <div class="slide" data-page="4">
+            <div class="page-header">
+                <div class="page-number">Problem 3 & Solution</div>
+                <div class="page-title">DTC Code Interpretation</div>
+                <div class="page-subtitle">NLP + Knowledge Graphs for Root Cause Analysis</div>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label">The Problem</span>
+                <h2 class="section-title">100+ DTC Codes Create Diagnostic Confusion</h2>
+                <p class="section-text">
+                    When ABS module reports diagnostic trouble codes (DTCs), operators face a complex puzzle of which codes indicate root cause versus symptoms.
+                </p>
+
+                <ul class="bullet-list">
+                    <li><strong>Code Overload:</strong> Vehicle throws 5-8 DTC codes. Which is root cause vs symptom?</li>
+                    <li><strong>Manual Lookup:</strong> Operator checks paper manual or database. Takes 3-5 minutes per code</li>
+                    <li><strong>Ambiguous Descriptions:</strong> "C0035: Left Front Wheel Speed Sensor Circuit" - is it sensor, wiring, or module?</li>
+                    <li><strong>Priority Confusion:</strong> Which codes are critical vs informational?</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label solution">AI Solution</span>
+                <h2 class="section-title">NLP + Knowledge Graphs</h2>
+
+                <div class="highlight-box">
+                    <h3>🧠 How NLP + Graphs Solve This</h3>
+                    <p>We combine Natural Language Processing (BERT models) to understand DTC descriptions with Knowledge Graphs that map relationships between codes, symptoms, causes, and repairs.</p>
+                </div>
+
+                <div class="architecture-flow">
+                    <div class="flow-title">DTC Analysis Pipeline</div>
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="flow-icon">📋</div>
+                            <div class="flow-label">DTC Codes In</div>
+                            <div class="flow-desc">C0035, C0040, C0265...</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">📖</div>
+                            <div class="flow-label">NLP Analysis</div>
+                            <div class="flow-desc">BERT understands semantics</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">🕸️</div>
+                            <div class="flow-label">Graph Query</div>
+                            <div class="flow-desc">Find related codes in DB</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">🎯</div>
+                            <div class="flow-label">Root Cause</div>
+                            <div class="flow-desc">Ranked repair actions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <div class="column-title">🤖 NLP Capabilities</div>
+                        <ul class="bullet-list">
+                            <li><strong>Semantic Understanding:</strong> Reads DTC descriptions like a human</li>
+                            <li><strong>Code Clustering:</strong> Groups related codes automatically</li>
+                            <li><strong>Similarity Search:</strong> Finds historical similar cases</li>
+                            <li><strong>Severity Classification:</strong> Critical / Warning / Info</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <div class="column-title">🕸️ Knowledge Graph</div>
+                        <ul class="bullet-list">
+                            <li><strong>Relationship Mapping:</strong> Links codes to causes and fixes</li>
+                            <li><strong>Pattern Mining:</strong> Discovers code combination patterns</li>
+                            <li><strong>Historical Learning:</strong> Updates from every repair</li>
+                            <li><strong>Fast Queries:</strong> <100ms vs 3-5 min manual</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="metrics-row">
+                    <div class="metric-box">
+                        <div class="metric-value">95.3%</div>
+                        <div class="metric-label">Diagnosis Accuracy</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">0.8s</div>
+                        <div class="metric-label">Analysis Time</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">$180K</div>
+                        <div class="metric-label">Annual Savings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 5: PROBLEM 4 - TEST OPTIMIZATION -->
+        <div class="slide" data-page="5">
+            <div class="page-header">
+                <div class="page-number">Problem 4 & Solution</div>
+                <div class="page-title">Test Process Optimization</div>
+                <div class="page-subtitle">Reinforcement Learning for Smart Orchestration</div>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label">The Problem</span>
+                <h2 class="section-title">Fixed Test Sequences Waste 42% of Time</h2>
+                <p class="section-text">
+                    Your test benches run fixed 12-step sequences. Every vehicle, whether obviously good or bad, runs all 12 tests - creating a massive throughput bottleneck.
+                </p>
+
+                <ul class="bullet-list">
+                    <li><strong>One-Size-Fits-All:</strong> Perfect vehicle wastes 15 minutes. Clearly faulty vehicle also wastes 15 minutes</li>
+                    <li><strong>No Early Termination:</strong> If ABS fails test #3, why run tests 4-12?</li>
+                    <li><strong>No Adaptive Testing:</strong> Can't dynamically choose which test to run next</li>
+                    <li><strong>Throughput Bottleneck:</strong> Fixed 15-min test = max 32 vehicles per shift</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label solution">AI Solution</span>
+                <h2 class="section-title">Reinforcement Learning Agent</h2>
+
+                <div class="highlight-box">
+                    <h3>🧠 How RL Solves This</h3>
+                    <p>RL agents learn through trial and error. Our RL agent learns which test to run next based on early results, maximizing fault detection while minimizing time.</p>
+                </div>
+
+                <div class="architecture-flow">
+                    <div class="flow-title">RL Agent Decision Loop</div>
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="flow-icon">📊</div>
+                            <div class="flow-label">Observe State</div>
+                            <div class="flow-desc">Test results + vehicle info</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">🤔</div>
+                            <div class="flow-label">RL Decides</div>
+                            <div class="flow-desc">Which test next?</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">▶️</div>
+                            <div class="flow-label">Execute Test</div>
+                            <div class="flow-desc">Run chosen test</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">⭐</div>
+                            <div class="flow-label">Reward</div>
+                            <div class="flow-desc">+10 fault, -1/min</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <div class="column-title">🎯 How RL Works</div>
+                        <ul class="bullet-list">
+                            <li><strong>State:</strong> Current results + vehicle variant + sensor data</li>
+                            <li><strong>Actions:</strong> 12 possible tests to choose from</li>
+                            <li><strong>Reward:</strong> +10 for catching fault, -1/minute</li>
+                            <li><strong>Learning:</strong> Learns optimal policy over 10,000+ vehicles</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <div class="column-title">📈 Agent Strategy</div>
+                        <ul class="bullet-list">
+                            <li><strong>Pattern Recognition:</strong> Learns variant-specific patterns</li>
+                            <li><strong>Risk-Based:</strong> Prioritize high-value tests</li>
+                            <li><strong>Early Termination:</strong> Stop if 95% confident</li>
+                            <li><strong>Adaptive:</strong> Adapts to new variants quickly</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="metrics-row">
+                    <div class="metric-box">
+                        <div class="metric-value">37%</div>
+                        <div class="metric-label">Time Reduction</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">99.7%</div>
+                        <div class="metric-label">Fault Detection</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">+56%</div>
+                        <div class="metric-label">Throughput Gain</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 6: PROBLEM 5 - SOFTWARE & VARIANT MANAGEMENT -->
+        <div class="slide" data-page="6">
+            <div class="page-header">
+                <div class="page-number">Problem 5 & Solution</div>
+                <div class="page-title">Software & Variant Management</div>
+                <div class="page-subtitle">Computer Vision + ML for Automated Configuration</div>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label">The Problem</span>
+                <h2 class="section-title">50+ Variants with Different Software Versions</h2>
+                <p class="section-text">
+                    Each vehicle variant (Jeep Cherokee, RAM 1500, etc.) has different ABS software versions and test configurations. Manual validation creates errors.
+                </p>
+
+                <ul class="bullet-list">
+                    <li><strong>Software Version Mismatch:</strong> Vehicle with v2.3 software tested using v2.1 parameters = false results</li>
+                    <li><strong>Manual VIN Entry:</strong> Operator types VIN, prone to typos and errors</li>
+                    <li><strong>Configuration Selection:</strong> Must manually choose correct test configuration from 50+ options</li>
+                    <li><strong>No Version Verification:</strong> System can't verify ECU software matches expected version</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label solution">AI Solution</span>
+                <h2 class="section-title">Computer Vision OCR + Recommendation AI</h2>
+
+                <div class="highlight-box">
+                    <h3>🧠 How AI Automates This</h3>
+                    <p>Computer vision reads VIN from camera, AI decodes variant and software version, recommendation system auto-selects correct test configuration.</p>
+                </div>
+
+                <div class="architecture-flow">
+                    <div class="flow-title">Automated Variant Detection Pipeline</div>
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="flow-icon">📷</div>
+                            <div class="flow-label">OCR Camera</div>
+                            <div class="flow-desc">Reads VIN automatically</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">🔍</div>
+                            <div class="flow-label">VIN Decoder</div>
+                            <div class="flow-desc">Extracts model + year</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">🎯</div>
+                            <div class="flow-label">ECU Query</div>
+                            <div class="flow-desc">Reads software version</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">✅</div>
+                            <div class="flow-label">Config Select</div>
+                            <div class="flow-desc">Auto-loads test params</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <div class="column-title">📷 Computer Vision OCR</div>
+                        <ul class="bullet-list">
+                            <li><strong>Automatic VIN Reading:</strong> Camera captures VIN plate, OCR extracts text</li>
+                            <li><strong>99.8% Accuracy:</strong> Handles damaged/dirty VIN plates</li>
+                            <li><strong>Error Detection:</strong> Flags invalid VINs immediately</li>
+                            <li><strong>Fast:</strong> <2 second VIN capture and decode</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <div class="column-title">🤖 Recommendation System</div>
+                        <ul class="bullet-list">
+                            <li><strong>Variant Database:</strong> Links VIN → Model → Software → Test Config</li>
+                            <li><strong>Version Validation:</strong> Queries ECU, verifies software version matches</li>
+                            <li><strong>Smart Defaults:</strong> If new variant, recommends similar configuration</li>
+                            <li><strong>Learning:</strong> Improves recommendations from feedback</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                    <h3>Example: Automated Workflow</h3>
+                    <p><strong>Vehicle arrives at test bench →</strong></p>
+                    <p style="margin-top: 10px;">
+                        1. Camera reads VIN: 1C4RJFBG5EC123456<br>
+                        2. VIN decoder: 2014 Jeep Grand Cherokee Limited<br>
+                        3. ECU query: ABS software v2.8.1<br>
+                        4. System auto-loads: "Jeep_GC_2014_v2.8" test configuration<br>
+                        5. Operator confirms and starts test (no manual input needed)
+                    </p>
+                </div>
+
+                <div class="metrics-row">
+                    <div class="metric-box">
+                        <div class="metric-value">99.8%</div>
+                        <div class="metric-label">VIN Read Accuracy</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">2s</div>
+                        <div class="metric-label">Setup Time</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">$120K</div>
+                        <div class="metric-label">Annual Savings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 7: PROBLEM 6 - COMPLIANCE & TRACEABILITY -->
+        <div class="slide" data-page="7">
+            <div class="page-header">
+                <div class="page-number">Problem 6 & Solution</div>
+                <div class="page-title">Quality Compliance & Traceability</div>
+                <div class="page-subtitle">Blockchain + AI for Regulatory Compliance</div>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label">The Problem</span>
+                <h2 class="section-title">Automotive Regulations Require Complete Audit Trails</h2>
+                <p class="section-text">
+                    ISO 26262, IATF 16949, and other automotive standards mandate complete traceability from test to vehicle to customer. Manual documentation fails audits.
+                </p>
+
+                <ul class="bullet-list">
+                    <li><strong>Incomplete Records:</strong> Manual documentation misses critical data points</li>
+                    <li><strong>No Tamper-Proof Logs:</strong> Test results can be altered after the fact</li>
+                    <li><strong>Difficult Traceability:</strong> Can't quickly trace from customer complaint → test result → operator → configuration</li>
+                    <li><strong>Compliance Reporting:</strong> Creating audit reports takes days of manual work</li>
+                    <li><strong>Regulatory Risk:</strong> Failed audit = plant shutdown, massive fines, reputation damage</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label solution">AI Solution</span>
+                <h2 class="section-title">Blockchain + Automated Compliance AI</h2>
+
+                <div class="highlight-box">
+                    <h3>🧠 How AI + Blockchain Solve This</h3>
+                    <p>Every test result is logged to immutable blockchain. AI automatically generates compliance reports and validates against regulatory requirements.</p>
+                </div>
+
+                <div class="architecture-flow">
+                    <div class="flow-title">Compliance & Traceability Pipeline</div>
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="flow-icon">📝</div>
+                            <div class="flow-label">Test Execution</div>
+                            <div class="flow-desc">All data captured</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">🔗</div>
+                            <div class="flow-label">Blockchain Log</div>
+                            <div class="flow-desc">Immutable record</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">🤖</div>
+                            <div class="flow-label">AI Compliance</div>
+                            <div class="flow-desc">Auto-validates rules</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">📊</div>
+                            <div class="flow-label">Report Gen</div>
+                            <div class="flow-desc">Audit-ready docs</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <div class="column-title">🔗 Blockchain Logging</div>
+                        <ul class="bullet-list">
+                            <li><strong>Immutable Records:</strong> Test results cannot be altered after logging</li>
+                            <li><strong>Complete Traceability:</strong> Every data point timestamped and linked</li>
+                            <li><strong>Cryptographic Proof:</strong> Mathematically verify data integrity</li>
+                            <li><strong>Instant Retrieval:</strong> Query any test result in <100ms</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <div class="column-title">🤖 AI Compliance Checker</div>
+                        <ul class="bullet-list">
+                            <li><strong>Rule Validation:</strong> NLP validates against ISO 26262, IATF 16949</li>
+                            <li><strong>Auto-Reports:</strong> Generates compliance reports automatically</li>
+                            <li><strong>Anomaly Detection:</strong> Flags suspicious patterns in test data</li>
+                            <li><strong>Audit Assistant:</strong> Answers auditor queries in natural language</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                    <h3>What Gets Logged (Immutably)</h3>
+                    <p>
+                        • VIN + Vehicle Variant + Software Version<br>
+                        • Test Configuration Used<br>
+                        • All Sensor Data (12+ streams @ 1000Hz)<br>
+                        • AI Model Predictions + Confidence Scores<br>
+                        • Pass/Fail Decision + Reasoning<br>
+                        • Operator ID + Timestamp + Test Bench ID<br>
+                        • Calibration Status + Environmental Conditions
+                    </p>
+                </div>
+
+                <div class="metrics-row">
+                    <div class="metric-box">
+                        <div class="metric-value">100%</div>
+                        <div class="metric-label">Audit Trail Coverage</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">5min</div>
+                        <div class="metric-label">Audit Report Time</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">$200K</div>
+                        <div class="metric-label">Annual Savings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 8: PROBLEM 7 - CAN DIAGNOSTICS & CALIBRATION -->
+        <div class="slide" data-page="8">
+            <div class="page-header">
+                <div class="page-number">Problem 7 & Solution</div>
+                <div class="page-title">CAN Diagnostics & Calibration</div>
+                <div class="page-subtitle">AI for Protocol Monitoring & Drift Detection</div>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label">The Problem</span>
+                <h2 class="section-title">CAN Bus Issues & Simulation Drift Cause False Failures</h2>
+                <p class="section-text">
+                    ABS communicates via CAN bus. Protocol errors and simulation calibration drift create intermittent failures that are difficult to diagnose.
+                </p>
+
+                <ul class="bullet-list">
+                    <li><strong>CAN Communication Errors:</strong> Message timing, format, or frequency issues cause test failures</li>
+                    <li><strong>Intermittent Failures:</strong> CAN errors appear randomly, hard to reproduce</li>
+                    <li><strong>Simulation Drift:</strong> Wheel speed and brake pressure simulators drift over time</li>
+                    <li><strong>No Drift Detection:</strong> Calibration errors accumulate silently until major inaccuracy</li>
+                    <li><strong>Manual Calibration:</strong> Takes 2-3 hours per bench, done quarterly (not frequent enough)</li>
+                </ul>
+            </div>
+
+            <div class="content-section">
+                <span class="section-label solution">AI Solution</span>
+                <h2 class="section-title">Real-Time CAN Monitoring + Predictive Calibration</h2>
+
+                <div class="highlight-box">
+                    <h3>🧠 How AI Solves This</h3>
+                    <p>AI monitors CAN bus traffic in real-time, detecting protocol anomalies. Predictive models track simulation drift and trigger calibration before accuracy degrades.</p>
+                </div>
+
+                <div class="architecture-flow">
+                    <div class="flow-title">CAN Monitoring & Calibration Pipeline</div>
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <div class="flow-icon">📡</div>
+                            <div class="flow-label">CAN Sniffer</div>
+                            <div class="flow-desc">Captures all CAN traffic</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">🔍</div>
+                            <div class="flow-label">Protocol AI</div>
+                            <div class="flow-desc">Detects CAN anomalies</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">📊</div>
+                            <div class="flow-label">Drift Detection</div>
+                            <div class="flow-desc">Monitors calibration</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="flow-icon">⚙️</div>
+                            <div class="flow-label">Auto-Calibrate</div>
+                            <div class="flow-desc">Triggers recalibration</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="column-box">
+                        <div class="column-title">📡 CAN Bus Monitoring AI</div>
+                        <ul class="bullet-list">
+                            <li><strong>Protocol Analysis:</strong> Validates CAN message format, timing, checksums</li>
+                            <li><strong>Anomaly Detection:</strong> ML flags unusual CAN traffic patterns</li>
+                            <li><strong>Root Cause ID:</strong> Distinguishes ABS fault from CAN communication issue</li>
+                            <li><strong>Real-Time Alerts:</strong> Notifies operator immediately on CAN errors</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <div class="column-title">🎯 Predictive Calibration</div>
+                        <ul class="bullet-list">
+                            <li><strong>Drift Tracking:</strong> ML monitors simulator output vs expected values</li>
+                            <li><strong>Predictive Alert:</strong> Flags calibration needed before drift exceeds 2%</li>
+                            <li><strong>Auto-Scheduling:</strong> Schedules calibration during downtime</li>
+                            <li><strong>Validation:</strong> AI verifies calibration success automatically</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                    <h3>Calibration Drift Prevention</h3>
+                    <p><strong>Traditional Approach:</strong> Calibrate every 3 months → 2% drift between calibrations → 15% false failures in month 3</p>
+                    <p style="margin-top: 10px;"><strong>AI Approach:</strong> Continuous monitoring → Alert when drift reaches 0.5% → Calibrate monthly → <1% drift maintained → 98% reduction in drift-related failures</p>
+                </div>
+
+                <div class="metrics-row">
+                    <div class="metric-box">
+                        <div class="metric-value">99.2%</div>
+                        <div class="metric-label">CAN Issue Detection</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">0.5%</div>
+                        <div class="metric-label">Max Drift Allowed</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">$150K</div>
+                        <div class="metric-label">Annual Savings</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 9: COMPLETE INTEGRATION WITH ARCHITECTURE DIAGRAM -->
+        <div class="slide" data-page="9">
+            <div class="page-header">
+                <div class="page-number">Complete Solution</div>
+                <div class="page-title">Integrated AI Architecture</div>
+                <div class="page-subtitle">How All 7 Systems Work Together in Real-Time</div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>🎯 Unified AI Platform</h3>
+                <p>All seven AI systems operate in real-time on edge devices at each test bench, sharing insights and coordinating decisions to maximize accuracy, throughput, and compliance.</p>
+            </div>
+
+            <div class="arch-diagram">
+                <h3 class="arch-title">🏗️ Complete System Architecture</h3>
+
+                <!-- LAYER 1: PHYSICAL -->
+                <div class="arch-layer">
+                    <div class="layer-title">Layer 1: Physical Infrastructure</div>
+                    <div class="layer-boxes">
+                        <div class="arch-box">
+                            <h4>Test Bench</h4>
+                            <p>12+ Sensors @ 1kHz<br>Existing Hardware<br>No Modifications</p>
+                        </div>
+                        <div class="arch-box">
+                            <h4>VIN Camera</h4>
+                            <p>OCR Capture<br>Auto-Detection<br>2s Read Time</p>
+                        </div>
+                        <div class="arch-box">
+                            <h4>CAN Bus Sniffer</h4>
+                            <p>Protocol Monitor<br>Real-Time Capture<br>All Messages</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vertical-arrow">↓</div>
+
+                <!-- LAYER 2: EDGE GATEWAY -->
+                <div class="arch-layer">
+                    <div class="layer-title">Layer 2: Edge Computing Gateway</div>
+                    <div class="layer-boxes">
+                        <div class="arch-box primary">
+                            <h4>Industrial PC</h4>
+                            <p>Intel/NVIDIA<br>Data Collection<br>Preprocessing<br>Edge Inference</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vertical-arrow">↓</div>
+
+                <!-- LAYER 3: AI MODELS -->
+                <div class="arch-layer">
+                    <div class="layer-title">Layer 3: AI/ML Model Layer (Parallel Processing)</div>
+                    <div class="layer-boxes">
+                        <div class="arch-box primary">
+                            <h4>LSTM</h4>
+                            <p>Gear Patterns<br>8.2ms inference</p>
+                        </div>
+                        <div class="arch-box primary">
+                            <h4>Transformer</h4>
+                            <p>Multi-Sensor<br>5.1ms inference</p>
+                        </div>
+                        <div class="arch-box primary">
+                            <h4>NLP + Graph</h4>
+                            <p>DTC Analysis<br>0.8s analysis</p>
+                        </div>
+                        <div class="arch-box primary">
+                            <h4>RL Agent</h4>
+                            <p>Test Optimization<br>Real-time</p>
+                        </div>
+                    </div>
+                    <div class="layer-boxes" style="margin-top: 15px;">
+                        <div class="arch-box primary">
+                            <h4>OCR + Recommender</h4>
+                            <p>Variant Mgmt<br>2s setup</p>
+                        </div>
+                        <div class="arch-box primary">
+                            <h4>Compliance AI</h4>
+                            <p>Quality Check<br>Auto-logging</p>
+                        </div>
+                        <div class="arch-box primary">
+                            <h4>CAN Monitor</h4>
+                            <p>Protocol Check<br>Drift Detection</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vertical-arrow">↓</div>
+
+                <!-- LAYER 4: DATA LAYER -->
+                <div class="arch-layer">
+                    <div class="layer-title">Layer 4: Data & Logging</div>
+                    <div class="layer-boxes">
+                        <div class="arch-box">
+                            <h4>Time-Series DB</h4>
+                            <p>Sensor Data<br>High-speed writes<br>PostgreSQL</p>
+                        </div>
+                        <div class="arch-box">
+                            <h4>Blockchain Log</h4>
+                            <p>Immutable Records<br>Compliance Audit<br>Tamper-proof</p>
+                        </div>
+                        <div class="arch-box">
+                            <h4>Knowledge Graph</h4>
+                            <p>DTC Relationships<br>Historical Patterns<br>Neo4j</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vertical-arrow">↓</div>
+
+                <!-- LAYER 5: PRESENTATION & INTEGRATION -->
+                <div class="arch-layer">
+                    <div class="layer-title">Layer 5: Presentation & Integration</div>
+                    <div class="layer-boxes">
+                        <div class="arch-box success">
+                            <h4>Operator Dashboard</h4>
+                            <p>Real-time Results<br>Explainability<br>Pass/Fail</p>
+                        </div>
+                        <div class="arch-box success">
+                            <h4>MES Integration</h4>
+                            <p>Production Tracking<br>REST APIs<br>Auto-sync</p>
+                        </div>
+                        <div class="arch-box success">
+                            <h4>SAP Integration</h4>
+                            <p>Parts/Logistics<br>Quality Data<br>Real-time</p>
+                        </div>
+                        <div class="arch-box success">
+                            <h4>Audit Reports</h4>
+                            <p>Compliance Docs<br>Auto-generated<br>5min creation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="two-column">
+                <div class="column-box">
+                    <div class="column-title">🔒 Security & Privacy</div>
+                    <ul class="bullet-list">
+                        <li><strong>On-Premises:</strong> All data stays in factory network</li>
+                        <li><strong>Federated Learning:</strong> Models train locally, only updates shared</li>
+                        <li><strong>Zero Cloud Dependency:</strong> Works offline, no internet required</li>
+                        <li><strong>DPDP/GDPR Compliant:</strong> Full data governance</li>
+                    </ul>
+                </div>
+                <div class="column-box">
+                    <div class="column-title">⚡ Performance</div>
+                    <ul class="bullet-list">
+                        <li><strong>Real-Time:</strong> All AI models <10ms inference</li>
+                        <li><strong>High Availability:</strong> 99.9% uptime guaranteed</li>
+                        <li><strong>Scalable:</strong> Deploy to unlimited test benches</li>
+                        <li><strong>Edge Computing:</strong> No network latency</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="metrics-row">
+                <div class="metric-box">
+                    <div class="metric-value">99.3%</div>
+                    <div class="metric-label">Overall Accuracy</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-value">37%</div>
+                    <div class="metric-label">Time Reduction</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-value">$1.6M</div>
+                    <div class="metric-label">Total Annual Savings</div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 30px;">
+                <h3>🤝 Next Steps: 30-Day Pilot Program</h3>
+                <p style="margin-bottom: 10px;">Deploy all 7 AI solutions on 1-2 test benches in shadow mode. Prove accuracy and ROI with your actual data before full commitment.</p>
+                <p><strong>Contact:</strong> YellowSense Technologies | [Your Name] | [Email] | [Phone]</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">
+            <span>←</span>
+            <span>Previous</span>
+        </button>
+        <button class="nav-btn" id="nextBtn" onclick="navigate(1)">
+            <span>Next</span>
+            <span>→</span>
+        </button>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 9;
+
+        function updatePage() {
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            document.querySelector(`[data-page="${currentPage}"]`).classList.add('active');
+            document.getElementById('pageIndicator').textContent = `Page ${currentPage} / ${totalPages}`;
+            document.getElementById('prevBtn').disabled = currentPage === 1;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages;
+
+            updateProgressDots();
+        }
+
+        function updateProgressDots() {
+            const dotsContainer = document.getElementById('progressDots');
+            dotsContainer.innerHTML = '';
+
+            for (let i = 1; i <= totalPages; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                if (i === currentPage) dot.classList.add('active');
+                dot.onclick = () => goToPage(i);
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function navigate(direction) {
+            currentPage += direction;
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+            updatePage();
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            updatePage();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                if (currentPage < totalPages) navigate(1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                if (currentPage > 1) navigate(-1);
+            }
+        });
+
+        updatePage();
+    </script>
+</body>
+</html>

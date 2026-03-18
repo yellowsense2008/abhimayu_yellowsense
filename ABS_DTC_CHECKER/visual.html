@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic ABS DTC Checker System - Complete Architecture</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            font-size: 42px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .overview-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .overview-box h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        
+        .overview-box p {
+            font-size: 18px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .problem-area {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 30px;
+            border: 3px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .problem-area:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .problem-area h2 {
+            color: #2d3748;
+            font-size: 26px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 4px solid #667eea;
+        }
+        
+        .sub-problem {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ed8936;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .sub-problem:last-child {
+            margin-bottom: 0;
+        }
+        
+        .sub-problem h3 {
+            color: #2d3748;
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sub-problem h3::before {
+            content: "🔸";
+            margin-right: 8px;
+            font-size: 16px;
+        }
+        
+        .problem-section {
+            background: #fff5f5;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .problem-section h4 {
+            color: #c53030;
+            font-size: 14px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        
+        .problem-section ul {
+            margin-left: 20px;
+            font-size: 13px;
+            color: #4a5568;
+        }
+        
+        .problem-section li {
+            margin-bottom: 4px;
+            line-height: 1.5;
+        }
+        
+        .solution-section {
+            background: #f0fff4;
+            border-radius: 8px;
+            padding: 12px;
+        }
+        
+        .solution-section h4 {
+            color: #38a169;
+            font-size: 14px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        
+        .solution-section ul {
+            margin-left: 20px;
+            font-size: 13px;
+            color: #4a5568;
+        }
+        
+        .solution-section li {
+            margin-bottom: 4px;
+            line-height: 1.5;
+        }
+        
+        .solution-section strong {
+            color: #2d3748;
+            font-weight: 600;
+        }
+        
+        .architecture-diagram {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 3px solid #e2e8f0;
+        }
+        
+        .architecture-diagram h2 {
+            text-align: center;
+            color: #2d3748;
+            font-size: 30px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #667eea;
+        }
+        
+        .flow-diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .flow-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            min-width: 200px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            position: relative;
+        }
+        
+        .flow-box::after {
+            content: "→";
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .flow-box:last-child::after {
+            content: "";
+        }
+        
+        .flow-box h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .flow-box p {
+            font-size: 13px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .benefit-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .benefit-card:hover {
+            transform: scale(1.05);
+            border-color: #667eea;
+        }
+        
+        .benefit-card .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .benefit-card h3 {
+            color: #2d3748;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .benefit-card p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        
+        .tech-stack {
+            background: #2d3748;
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .tech-stack h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .tech-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        
+        .tech-item h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #90cdf4;
+        }
+        
+        .tech-item p {
+            font-size: 13px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+        
+        .implementation-timeline {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            border: 3px solid #e2e8f0;
+        }
+        
+        .implementation-timeline h2 {
+            color: #2d3748;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #667eea;
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            justify-content: flex-start;
+        }
+        
+        .timeline-item:nth-child(even) {
+            justify-content: flex-end;
+        }
+        
+        .timeline-content {
+            width: 45%;
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .timeline-content h3 {
+            color: #667eea;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-content ul {
+            margin-left: 20px;
+            font-size: 14px;
+            color: #4a5568;
+        }
+        
+        .timeline-content li {
+            margin-bottom: 5px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 20px;
+            }
+            
+            .container {
+                box-shadow: none;
+            }
+            
+            .problem-area:hover,
+            .benefit-card:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dynamic ABS DTC Checker System</h1>
+        <p class="subtitle">Complete Problem Statement & Solution Architecture for Stellantis Factory</p>
+        
+        <div class="overview-box">
+            <h2>🎯 System Overview</h2>
+            <p><strong>Current Challenge:</strong> Stellantis ABS test bench operates manually with limited automation, creating bottlenecks in quality validation and production throughput.</p>
+            <p style="margin-top: 10px;"><strong>Proposed Solution:</strong> Fully automated Dynamic DTC Checker system with real-time monitoring, AI-powered analysis, and comprehensive factory integration.</p>
+        </div>
+        
+        <div class="main-grid">
+            <!-- PROBLEM AREA 1 -->
+            <div class="problem-area">
+                <h2>Problem Area 1: Simulating Real Driving Conditions</h2>
+                
+                <div class="sub-problem">
+                    <h3>1.1 Automated Multi-Gear Drive Sequences</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>ABS behaves differently at various speeds and gear transitions</li>
+                            <li>Manual test bench cannot replicate dynamic gear shifts</li>
+                            <li>Critical faults may only appear at specific speed ranges</li>
+                            <li>Regulatory compliance requires testing across full operational range</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>CAN Bus Integration:</strong> Programmatic gear shift commands via vehicle ECU</li>
+                            <li><strong>Roller Dynamometer Control:</strong> Servo motors with PID controllers maintain target speeds</li>
+                            <li><strong>Test Sequencer:</strong> Automated execution through all gears (1st → 5th → Reverse)</li>
+                            <li><strong>Real-time Monitoring:</strong> Continuous DTC code checking during transitions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="sub-problem">
+                    <h3>1.2 Dynamic Wheel Speed & Brake Pressure Simulation</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>ABS prevents wheel lockup by modulating brake pressure</li>
+                            <li>Real-world includes asymmetric conditions (ice vs asphalt)</li>
+                            <li>100+ DTC codes related to wheel speed/pressure mismatches</li>
+                            <li>Must validate sensor accuracy and ABS response timing</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>Hydraulic Actuators:</strong> Independent pressure control per wheel (0-180 bar)</li>
+                            <li><strong>Hall Effect Sensors:</strong> 1000 Hz sampling rate for wheel speed monitoring</li>
+                            <li><strong>Friction Simulation:</strong> Adjustable roller resistance for surface conditions</li>
+                            <li><strong>Test Scenarios:</strong> Emergency braking, split-μ, threshold braking, fade testing</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="sub-problem">
+                    <h3>1.3 Free-Fall Scenarios for Comprehensive Testing</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>When wheels lose road contact, ABS must correctly identify "loss of traction"</li>
+                            <li>Risk of false DTC codes if system misinterprets airborne wheels</li>
+                            <li>Safety critical: ABS must resume normal function after wheels land</li>
+                            <li>Common in real-world driving (potholes, speed bumps)</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>Pneumatic Lift System:</strong> Controlled lifts (0-50mm range, <50ms response)</li>
+                            <li><strong>Impact Simulation:</strong> Controlled drop with force sensors</li>
+                            <li><strong>Test Patterns:</strong> Single wheel pothole, speed bumps, railroad crossings, diagonal potholes</li>
+                            <li><strong>Validation:</strong> Ensure no false DTC codes during airborne phases</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROBLEM AREA 2 -->
+            <div class="problem-area">
+                <h2>Problem Area 2: Automated Testing Pipeline</h2>
+                
+                <div class="sub-problem">
+                    <h3>2.1 Privacy-Preserving Data Ingestion</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>Test bench generates sensitive data (VIN, manufacturing defects, failure patterns)</li>
+                            <li>DPDP Act 2023 (India) and GDPR (Europe) compliance requirements</li>
+                            <li>Manufacturing defect patterns are proprietary trade secrets</li>
+                            <li>Factory systems are prime targets for cyberattacks</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>PII Removal:</strong> Automatic sanitization of VIN, employee IDs, customer data</li>
+                            <li><strong>Pseudonymization:</strong> Replace identifiers with reversible tokens</li>
+                            <li><strong>AES-256 Encryption:</strong> All data encrypted in transit and at rest</li>
+                            <li><strong>Edge Processing:</strong> Privacy firewall at test bench before cloud transmission</li>
+                            <li><strong>Compliance:</strong> Data minimization, retention policies, audit logging</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="sub-problem">
+                    <h3>2.2 Time-Series Stream Processing</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>Sensors generate 100-1000 samples per second continuously</li>
+                            <li>Batch processing delays critical fault detection</li>
+                            <li>Storing raw data from all sensors is prohibitively expensive</li>
+                            <li>Factory throughput demands: every second of test time matters</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>Apache Kafka:</strong> Distributed message queue for sensor data streams</li>
+                            <li><strong>Apache Flink:</strong> Real-time stream processing with 1-second sliding windows</li>
+                            <li><strong>Anomaly Detection:</strong> Z-score analysis, domain-specific thresholds</li>
+                            <li><strong>Adaptive Downsampling:</strong> Preserve high-activity regions, reduce low-activity data</li>
+                            <li><strong>Feature Extraction:</strong> Statistical summaries instead of storing all raw data</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="sub-problem">
+                    <h3>2.3 Golden Signature Model Per Vehicle Variant</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>Every car model has different ABS calibration, weight, wheel sizes, brake specs</li>
+                            <li>No universal standard: normal for sedan ≠ normal for SUV</li>
+                            <li>Manufacturing variations even within same model</li>
+                            <li>Need baseline to detect deviations indicating defects</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>Signature Creation:</strong> Aggregate 50+ known-good vehicles per variant</li>
+                            <li><strong>Statistical Modeling:</strong> Mean, std dev, percentiles for all time-series data</li>
+                            <li><strong>Tolerance Bands:</strong> 3-sigma rule (99.7% confidence), warning zones at 2-sigma</li>
+                            <li><strong>Feature Extraction:</strong> ABS activation speed, brake response time, modulation frequency</li>
+                            <li><strong>Similarity Scoring:</strong> 0-100 composite score for pass/fail decisions</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="sub-problem">
+                    <h3>2.4 Automated Orchestration with Test Sequencer</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>Manual coordination leads to human errors and missed tests</li>
+                            <li>Inconsistent testing: vehicles may be tested differently</li>
+                            <li>24/7 operation impossible with manual oversight</li>
+                            <li>No complete audit trail or traceability</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>State Machine Architecture:</strong> 9 states from IDLE → TEST_COMPLETE</li>
+                            <li><strong>Pre-Test Safety Checks:</strong> Vehicle restraints, roller readiness, sensor validation</li>
+                            <li><strong>Intelligent Retry Logic:</strong> Distinguish transient vs permanent failures</li>
+                            <li><strong>Test Sequences:</strong> DTC checks, gear tests, emergency braking, golden signature comparison</li>
+                            <li><strong>MES Integration:</strong> Queue management, multi-station coordination</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROBLEM AREA 3 -->
+            <div class="problem-area">
+                <h2>Problem Area 3: Intelligence & Analysis</h2>
+                
+                <div class="sub-problem">
+                    <h3>3.1 CAN/UDS & DTC Interface Integration</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>Need direct communication with vehicle ECU for commands and diagnostics</li>
+                            <li>100+ DTC codes must be read, interpreted, and cleared automatically</li>
+                            <li>Different manufacturers use different CAN protocols and message formats</li>
+                            <li>Real-time DTC monitoring during test execution required</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>CAN Bus Hardware:</strong> High-speed CAN interface (500 kbps) with galvanic isolation</li>
+                            <li><strong>UDS Protocol Stack:</strong> ISO 14229 implementation for diagnostic services</li>
+                            <li><strong>DTC Database:</strong> Comprehensive mapping of fault codes to descriptions and severity</li>
+                            <li><strong>Real-time Monitoring:</strong> Continuous DTC polling during test execution</li>
+                            <li><strong>Automated Actions:</strong> Clear codes pre-test, validate zero codes post-test</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="sub-problem">
+                    <h3>3.2 Vehicle Variant Database Management</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>Stellantis produces dozens of models with hundreds of variants</li>
+                            <li>Each variant has different specifications, test requirements, and pass criteria</li>
+                            <li>Manual lookup and configuration is error-prone and time-consuming</li>
+                            <li>New variants introduced regularly require rapid onboarding</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>Variant Registry:</strong> Centralized database with unique IDs</li>
+                            <li><strong>VIN Decoding:</strong> Automatic variant identification from vehicle VIN</li>
+                            <li><strong>Metadata Storage:</strong> Model, year, market, ABS supplier/version, wheel size, weight</li>
+                            <li><strong>Golden Signatures:</strong> Linked reference profiles for each variant</li>
+                            <li><strong>Test Configuration:</strong> Variant-specific test sequences and pass/fail criteria</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="sub-problem">
+                    <h3>3.3 Explainability Module for Fault Reasoning</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>AI/ML models are "black boxes" - quality engineers don't trust unexplained failures</li>
+                            <li>Root cause analysis requires understanding WHY a vehicle failed</li>
+                            <li>Regulatory audits demand traceable decision-making</li>
+                            <li>Repair teams need actionable guidance, not just "FAIL" verdicts</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>Feature Importance:</strong> SHAP values showing which sensors/metrics contributed to failure</li>
+                            <li><strong>Deviation Analysis:</strong> Highlight parameters exceeding golden signature tolerance bands</li>
+                            <li><strong>Time-series Visualization:</strong> Plot test data overlaid with golden signature</li>
+                            <li><strong>Root Cause Suggestions:</strong> Rule-based expert system maps failure patterns to likely causes</li>
+                            <li><strong>Natural Language Reports:</strong> "ABS activation delayed by 150ms, likely due to brake fluid pressure drop"</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="sub-problem">
+                    <h3>3.4 Quality Assurance Workflows</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>Failed vehicles need documented review and approval processes</li>
+                            <li>Quality engineers must verify automated decisions</li>
+                            <li>Rework and retesting must be tracked and audited</li>
+                            <li>Statistical process control requires trend analysis across many tests</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>Approval Workflows:</strong> Failed tests routed to quality engineer dashboard for review</li>
+                            <li><strong>Override Capability:</strong> Engineers can approve marginal failures or reject false passes</li>
+                            <li><strong>Rework Tracking:</strong> Link original test → repair actions → retest results</li>
+                            <li><strong>SPC Charts:</strong> Control charts (X-bar, R-chart) for key metrics across production batches</li>
+                            <li><strong>Trend Detection:</strong> ML models identify degrading performance before it causes failures</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PROBLEM AREA 4 -->
+            <div class="problem-area">
+                <h2>Problem Area 4: Integration & Reporting</h2>
+                
+                <div class="sub-problem">
+                    <h3>4.1 MES/QMS, SAP & Jira Integration</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>Test system operates in isolation, creating data silos</li>
+                            <li>Manual data entry into ERP systems causes delays and errors</li>
+                            <li>Production tracking requires real-time visibility across all stations</li>
+                            <li>Quality issues must automatically generate work orders and tickets</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>MES Integration:</strong> Real-time updates on vehicle status, location, test results</li>
+                            <li><strong>SAP Connectivity:</strong> Production orders, material tracking, quality notifications (QM module)</li>
+                            <li><strong>Jira Automation:</strong> Auto-create tickets for failed tests with test data attachments</li>
+                            <li><strong>API Architecture:</strong> RESTful APIs with OAuth 2.0, webhook support</li>
+                            <li><strong>Data Synchronization:</strong> Bi-directional sync ensures consistency across systems</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="sub-problem">
+                    <h3>4.2 Email/SMS Notifications & Alerts</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>Critical failures require immediate attention from engineers</li>
+                            <li>Management needs summary reports without accessing systems</li>
+                            <li>Maintenance issues (sensor failures, system errors) may go unnoticed</li>
+                            <li>Shift handovers need status updates and outstanding issues</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>Intelligent Routing:</strong> Critical DTCs → SMS to quality engineer; daily summaries → email</li>
+                            <li><strong>Alert Categories:</strong> Test failures, system errors, maintenance warnings, statistical anomalies</li>
+                            <li><strong>Customizable Rules:</strong> Users configure alert thresholds, recipients, and delivery methods</li>
+                            <li><strong>Rich Content:</strong> Emails include charts, test summaries, direct links to detailed reports</li>
+                            <li><strong>Acknowledgment Tracking:</strong> Ensure critical alerts are seen and acted upon</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="sub-problem">
+                    <h3>4.3 Automated Report Generation & Data Logging</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>Regulatory compliance requires detailed test documentation for each vehicle</li>
+                            <li>Manual report creation is time-consuming (30+ minutes per vehicle)</li>
+                            <li>Auditors need historical records spanning years</li>
+                            <li>Reports must be searchable, exportable, and archivable</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>Automated PDF Reports:</strong> Generated instantly after test completion</li>
+                            <li><strong>Data Lake Storage:</strong> TimescaleDB for time-series, PostgreSQL for metadata, S3 for archives</li>
+                            <li><strong>Report Templates:</strong> Customizable layouts for different stakeholders</li>
+                            <li><strong>Export Formats:</strong> PDF, Excel, CSV for flexibility</li>
+                            <li><strong>Retention Policies:</strong> Automated archival and deletion per regulatory requirements</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="sub-problem">
+                    <h3>4.4 Dashboard for Real-Time Monitoring</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>Factory managers need live visibility into test station status</li>
+                            <li>Engineers require real-time sensor data during test execution</li>
+                            <li>Production metrics (throughput, yield, cycle time) scattered across systems</li>
+                            <li>Historical trends not easily accessible for analysis</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>Live Test Monitoring:</strong> WebSocket-based real-time charts of wheel speeds, brake pressures</li>
+                            <li><strong>Station Status Board:</strong> Visual indicators (green/yellow/red) for all test stations</li>
+                            <li><strong>Production KPIs:</strong> Tests per hour, pass rate, average cycle time, top failure reasons</li>
+                            <li><strong>Historical Analytics:</strong> Interactive charts for trend analysis, variant comparison</li>
+                            <li><strong>Role-Based Views:</strong> Different dashboards for operators, engineers, managers, executives</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="sub-problem">
+                    <h3>4.5 Security & DPDP Compliance</h3>
+                    <div class="problem-section">
+                        <h4>⚠️ Problem</h4>
+                        <ul>
+                            <li>Factory systems are high-value targets for industrial espionage</li>
+                            <li>Data breaches could expose proprietary manufacturing data</li>
+                            <li>DPDP Act 2023 mandates strict data protection controls</li>
+                            <li>Unauthorized access could compromise vehicle safety testing</li>
+                        </ul>
+                    </div>
+                    <div class="solution-section">
+                        <h4>✅ Solution</h4>
+                        <ul>
+                            <li><strong>Multi-Layer Authentication:</strong> SSO with MFA, role-based access control (RBAC)</li>
+                            <li><strong>Network Segmentation:</strong> Factory OT network isolated from IT</li>
+                            <li><strong>Encryption Everywhere:</strong> TLS 1.3 in transit, AES-256 at rest</li>
+                            <li><strong>Audit Logging:</strong> All access and actions logged, SIEM integration</li>
+                            <li><strong>DPDP Compliance:</strong> Data minimization, consent management, right to access/erasure</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="architecture-diagram">
+            <h2>📊 System Architecture Flow</h2>
+            <div class="flow-diagram">
+                <div class="flow-box">
+                    <h3>Test Bench</h3>
+                    <p>Sensors, Actuators, CAN Interface</p>
+                </div>
+                <div class="flow-box">
+                    <h3>Edge Gateway</h3>
+                    <p>Privacy Firewall, Encryption, Local Processing</p>
+                </div>
+                <div class="flow-box">
+                    <h3>Stream Processing</h3>
+                    <p>Kafka, Flink, Real-time Analytics</p>
+                </div>
+                <div class="flow-box">
+                    <h3>AI Engine</h3>
+                    <p>Golden Signature, Anomaly Detection, Explainability</p>
+                </div>
+                <div class="flow-box">
+                    <h3>Integration Layer</h3>
+                    <p>MES, SAP, Jira, Dashboard</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="icon">⚡</div>
+                <h3>3x Faster Testing</h3>
+                <p>Automated tests complete in 8-10 minutes vs 30+ minutes manual</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon">🎯</div>
+                <h3>99%+ Detection Accuracy</h3>
+                <p>AI-powered analysis catches subtle defects that manual testing misses</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon">🔒</div>
+                <h3>Complete Compliance</h3>
+                <p>DPDP Act 2023, GDPR, automated documentation and audit trails</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon">💰</div>
+                <h3>ROI in 12-18 Months</h3>
+                <p>Labor savings plus reduced warranty claims</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon">🚀</div>
+                <h3>24/7 Operation</h3>
+                <p>Eliminate human constraints, maximize throughput</p>
+            </div>
+            <div class="benefit-card">
+                <div class="icon">📈</div>
+                <h3>Continuous Improvement</h3>
+                <p>ML models identify systemic issues and optimization opportunities</p>
+            </div>
+        </div>
+        
+        <div class="tech-stack">
+            <h2>🛠️ Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h4>Hardware</h4>
+                    <p>Roller Dynamometers, Pneumatic Lifts, Hydraulic Actuators, CAN Interface</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Edge Computing</h4>
+                    <p>Privacy Firewall, AES-256 Encryption, Local Processing</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Stream Processing</h4>
+                    <p>Apache Kafka, Apache Flink, Redis, TimescaleDB</p>
+                </div>
+                <div class="tech-item">
+                    <h4>AI/ML</h4>
+                    <p>PyTorch, SHAP, Statistical Modeling, Anomaly Detection</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Backend</h4>
+                    <p>Python, Node.js, PostgreSQL, RESTful APIs</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Frontend</h4>
+                    <p>React, WebSockets, Real-time Charts, Dashboard UI</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Integration</h4>
+                    <p>MES/SAP APIs, Jira REST API, OAuth 2.0, Webhooks</p>
+                </div>
+                <div class="tech-item">
+                    <h4>Security</h4>
+                    <p>TLS 1.3, RBAC, SIEM, Network Segmentation, HSM</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="implementation-timeline">
+            <h2>🗓️ Implementation Roadmap</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Phase 1: Foundation (Months 1-3)</h3>
+                        <ul>
+                            <li>Hardware installation: roller dynamometers, pneumatic lifts, hydraulic actuators</li>
+                            <li>CAN/UDS interface integration and vehicle connectivity</li>
+                            <li>Basic test sequencer with manual triggers</li>
+                            <li>Data ingestion pipeline setup</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Phase 2: Intelligence (Months 4-6)</h3>
+                        <ul>
+                            <li>Golden signature collection for 5-10 key variants</li>
+                            <li>Real-time stream processing implementation</li>
+                            <li>AI anomaly detection models training and deployment</li>
+                            <li>Dashboard development and deployment</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Phase 3: Integration (Months 7-9)</h3>
+                        <ul>
+                            <li>MES/SAP/Jira connectivity and workflow automation</li>
+                            <li>Automated reporting and compliance documentation</li>
+                            <li>Security hardening and DPDP compliance certification</li>
+                            <li>Operator training and change management</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Phase 4: Optimization & Scale (Months 10-12)</h3>
+                        <ul>
+                            <li>Performance tuning based on pilot results</li>
+                            <li>Expansion to additional variants and test scenarios</li>
+                            <li>Replication roadmap for other factory locations</li>
+                            <li>Continuous improvement and advanced analytics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

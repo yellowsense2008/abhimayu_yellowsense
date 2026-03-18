@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Extraction System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .upload-section {
+            border: 3px dashed #667eea;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+        
+        .upload-section:hover {
+            border-color: #764ba2;
+            background: #f8f9ff;
+        }
+        
+        .upload-section.drag-over {
+            background: #e8ebff;
+            border-color: #764ba2;
+        }
+        
+        #fileInput {
+            display: none;
+        }
+        
+        .upload-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .upload-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .options {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .option {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .option label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+        
+        .option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .process-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: all 0.3s;
+        }
+        
+        .process-btn:hover {
+            background: #059669;
+            transform: scale(1.05);
+        }
+        
+        .process-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .results {
+            margin-top: 40px;
+            display: none;
+        }
+        
+        .results.show {
+            display: block;
+        }
+        
+        .result-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .doc-type {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .confidence {
+            background: #10b981;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .fields {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        .field {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .field-name {
+            font-weight: bold;
+            color: #495057;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+        
+        .field-value {
+            color: #212529;
+            font-size: 1.1em;
+        }
+        
+        .field-value.null {
+            color: #6c757d;
+            font-style: italic;
+        }
+        
+        .download-btns {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .download-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            background: #fee;
+            border: 2px solid #f88;
+            color: #c00;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .error.show {
+            display: block;
+        }
+        
+        .stages {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .stage {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .stage:last-child {
+            border-bottom: none;
+        }
+        
+        .stage-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .stage-icon.success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .stage-icon.skip {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .stage-name {
+            flex: 1;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 Document Extraction System</h1>
+            <p>LLM-Powered Government Document Processing (Ollama)</p>
+        </header>
+        
+        <div class="content">
+            <!-- Upload Section -->
+            <div class="upload-section" id="uploadSection">
+                <h2>📤 Upload Document</h2>
+                <p style="margin: 20px 0;">Drag & drop or click to upload (PDF, JPG, PNG)</p>
+                <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.bmp,.tiff">
+                <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                    Choose File
+                </button>
+                <p id="fileName" style="margin-top: 15px; color: #667eea; font-weight: bold;"></p>
+            </div>
+            
+            <!-- Processing Options -->
+            <div class="options">
+                <div class="option">
+                    <label>
+                        <input type="checkbox" id="usePreprocessing" checked>
+                        <span>Apply Image Preprocessing</span>
+                    </label>
+                </div>
+                <div class="option">
+                    <span style="color: #10b981; font-weight: bold;">✓ LLM Extraction Enabled (Ollama)</span>
+                </div>
+            </div>
+            
+            <!-- Process Button -->
+            <button class="process-btn" id="processBtn" disabled onclick="processDocument()">
+                🚀 Process Document
+            </button>
+            
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <h3>Processing document...</h3>
+                <p>This may take a moment</p>
+            </div>
+            
+            <!-- Error -->
+            <div class="error" id="error"></div>
+            
+            <!-- Results -->
+            <div class="results" id="results"></div>
+        </div>
+    </div>
+    
+    <script>
+        let uploadedFilePath = null;
+        
+        // File input handler
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                uploadFile(file);
+            }
+        });
+        
+        // Drag and drop
+        const uploadSection = document.getElementById('uploadSection');
+        
+        uploadSection.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadSection.classList.add('drag-over');
+        });
+        
+        uploadSection.addEventListener('dragleave', () => {
+            uploadSection.classList.remove('drag-over');
+        });
+        
+        uploadSection.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadSection.classList.remove('drag-over');
+            
+            const file = e.dataTransfer.files[0];
+            if (file) {
+                uploadFile(file);
+            }
+        });
+        
+        // Upload file to server
+        async function uploadFile(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    uploadedFilePath = data.filepath;
+                    document.getElementById('fileName').textContent = `✅ ${data.filename}`;
+                    document.getElementById('processBtn').disabled = false;
+                    hideError();
+                } else {
+                    showError(data.error || 'Upload failed');
+                }
+            } catch (error) {
+                showError('Upload failed: ' + error.message);
+            }
+        }
+        
+        // Process document
+        async function processDocument() {
+            if (!uploadedFilePath) {
+                showError('Please upload a file first');
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('results').classList.remove('show');
+            hideError();
+            
+            const data = {
+                filepath: uploadedFilePath,
+                preprocessing: document.getElementById('usePreprocessing').checked
+            };
+            
+            try {
+                const response = await fetch('/api/process', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                // Hide loading
+                document.getElementById('loading').classList.remove('show');
+                
+                if (result.success) {
+                    displayResults(result);
+                } else {
+                    showError(result.error || 'Processing failed');
+                }
+            } catch (error) {
+                document.getElementById('loading').classList.remove('show');
+                showError('Processing failed: ' + error.message);
+            }
+        }
+        
+        // Display results
+        function displayResults(result) {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+            
+            // Handle multi-page PDF
+            if (result.pages) {
+                result.pages.forEach((page, idx) => {
+                    if (page.success) {
+                        resultsDiv.innerHTML += createResultCard(page, idx + 1);
+                    }
+                });
+            } else {
+                // Single page
+                resultsDiv.innerHTML = createResultCard(result);
+            }
+            
+            resultsDiv.classList.add('show');
+        }
+        
+        // Create result card HTML
+        function createResultCard(data, pageNum = null) {
+            const confidence = ((data.overall_confidence || data.classification_confidence || 0) * 100).toFixed(0);
+            
+            let fieldsHtml = '';
+            for (const [key, value] of Object.entries(data.fields || {})) {
+                const displayValue = value !== null ? value : 'Not found';
+                const nullClass = value === null ? 'null' : '';
+                fieldsHtml += `
+                    <div class="field">
+                        <div class="field-name">${key}</div>
+                        <div class="field-value ${nullClass}">${displayValue}</div>
+                    </div>
+                `;
+            }
+            
+            let stagesHtml = '';
+            if (data.stages) {
+                for (const [stage, info] of Object.entries(data.stages)) {
+                    if (info.completed) {
+                        stagesHtml += `
+                            <div class="stage">
+                                <div class="stage-icon success">✓</div>
+                                <div class="stage-name">${stage}</div>
+                            </div>
+                        `;
+                    } else if (info.skipped) {
+                        stagesHtml += `
+                            <div class="stage">
+                                <div class="stage-icon skip">-</div>
+                                <div class="stage-name">${stage} (skipped)</div>
+                            </div>
+                        `;
+                    }
+                }
+            }
+            
+            const pageTitle = pageNum ? ` - Page ${pageNum}` : '';
+            
+            return `
+                <div class="result-card">
+                    <div class="result-header">
+                        <div class="doc-type">${data.document_type || 'Unknown'}${pageTitle}</div>
+                        <div class="confidence">${confidence}% confidence</div>
+                    </div>
+                    
+                    ${stagesHtml ? `<div class="stages">${stagesHtml}</div>` : ''}
+                    
+                    <div class="fields">
+                        ${fieldsHtml}
+                    </div>
+                    
+                    ${data.output_files ? `
+                        <div class="download-btns">
+                            <a href="/api/download/${data.output_files.json.split('/').pop()}" class="download-btn">
+                                📄 Download JSON
+                            </a>
+                            <a href="/api/download/${data.output_files.csv.split('/').pop()}" class="download-btn">
+                                📊 Download CSV
+                            </a>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+        
+        // Show error
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = '❌ Error: ' + message;
+            errorDiv.classList.add('show');
+        }
+        
+        // Hide error
+        function hideError() {
+            document.getElementById('error').classList.remove('show');
+        }
+    </script>
+</body>
+</html>

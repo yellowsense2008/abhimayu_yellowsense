@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /s \"D:\\\\BPCL\\\\yellowsense-mvp\")",
+      "Bash(git add:*)",
+      "Bash(git pull:*)",
+      "Bash(gcloud config:*)",
+      "Bash(gcloud services enable:*)",
+      "Bash(gcloud run deploy:*)"
+    ]
+  }
+}

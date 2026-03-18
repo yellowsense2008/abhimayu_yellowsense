@@ -1,0 +1,123 @@
+# ============================================================
+# TTS Configuration - English & Gujarati
+# ============================================================
+
+project:
+  name: "Bilingual TTS (English + Gujarati)"
+  description: "Text-to-Speech with Accent & Style Transfer"
+  version: "1.0.0"
+
+# ============================================================
+# ENGLISH CONFIGURATION
+# ============================================================
+english:
+  language: "english"
+  language_id: 0
+  data:
+    wav_dir: "D:\\SYSPIN\\tts_competition\\data\\english\\wav"
+    metadata_file: "D:\\SYSPIN\\tts_competition\\data\\english\\IISc_SPICORProject_English_Male_Spk001_HC_Transcripts.json"
+    train_csv: "data/english/train_metadata.csv"
+    val_csv: "data/english/val_metadata.csv"
+    test_csv: "data/english/test_metadata.csv"
+
+  model:
+    name: "english_fastpitch"
+    vocab_size: 150
+    embedding_dim: 256
+    hidden_dim: 384
+    num_heads: 4
+    num_layers: 4
+    dropout: 0.1
+    mel_dim: 128
+
+  training:
+    batch_size: 32
+    learning_rate: 1e-3
+    num_epochs: 100
+    warmup_epochs: 10
+    sample_rate: 22050
+    save_interval: 10
+
+  speakers:
+    - id: 0
+      name: "Male"
+      gender: "male"
+      age: 44
+      accent: "Indian English"
+
+  domains:
+    - {id: 0, name: "AGRI", description: "Agriculture"}
+    - {id: 1, name: "ENTE", description: "Entertainment"}
+    - {id: 2, name: "FOOD", description: "Food"}
+    - {id: 3, name: "HEAL", description: "Health"}
+    - {id: 4, name: "LIBR", description: "Library"}
+    - {id: 5, name: "LJSP", description: "LJSpeech"}
+    - {id: 6, name: "OTHE", description: "Others"}
+    - {id: 7, name: "POLI", description: "Politics"}
+    - {id: 8, name: "WEAT", description: "Weather"}
+
+# ============================================================
+# GUJARATI CONFIGURATION (Similar structure)
+# ============================================================
+gujarati:
+  language: "gujarati"
+  language_id: 1
+  data:
+    wav_dir: "path/to/gujarati/data/wavs"
+    metadata_file: "path/to/gujarati/Transcripts.json"
+    train_csv: "data/gujarati/train_metadata.csv"
+    val_csv: "data/gujarati/val_metadata.csv"
+    test_csv: "data/gujarati/test_metadata.csv"
+
+  model:
+    name: "gujarati_fastpitch"
+    vocab_size: 200
+    embedding_dim: 256
+    hidden_dim: 384
+    num_heads: 4
+    num_layers: 4
+    dropout: 0.1
+    mel_dim: 128
+
+  training:
+    batch_size: 32
+    learning_rate: 1e-3
+    num_epochs: 100
+    warmup_epochs: 10
+    sample_rate: 22050
+    save_interval: 10
+
+  speakers:
+    - id: 0
+      name: "Male"
+      gender: "male"
+      age: 23
+      accent: "Native Gujarati"
+
+  domains:
+    - {id: 0, name: "AGRI", description: "Agriculture"}
+    - {id: 1, name: "CONV", description: "Conversational"}
+    - {id: 2, name: "ENTE", description: "Entertainment"}
+    - {id: 3, name: "FINA", description: "Finance"}
+    - {id: 4, name: "HEAL", description: "Health"}
+    - {id: 5, name: "SCIE", description: "Science"}
+
+# ============================================================
+# TRAINING CONFIGURATION
+# ============================================================
+training:
+  device: "cuda"
+  precision: "float32"
+  num_workers: 4
+  pin_memory: true
+  gradient_accumulation_steps: 1
+  log_interval: 100
+
+# ============================================================
+# INFERENCE CONFIGURATION
+# ============================================================
+inference:
+  sample_rate: 22050
+  mel_dim: 128
+  max_text_length: 1000
+  temperature: 0.7

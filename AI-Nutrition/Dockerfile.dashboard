@@ -1,0 +1,33 @@
+# Use official Python runtime as base image
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy requirements first for better caching
+COPY requirements.txt .
+
+# Install dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy dashboard application and data files
+COPY dashboard.py .
+COPY beneficiary_data.csv .
+
+# Expose port (Cloud Run will set PORT env variable)
+ENV PORT=8080
+
+# Create .streamlit directory and config
+RUN mkdir -p ~/.streamlit && \
+    echo "\
+[server]\n\
+headless = true\n\
+enableCORS = false\n\
+enableXsrfProtection = false\n\
+\n\
+[browser]\n\
+gatherUsageStats = false\n\
+" > ~/.streamlit/config.toml
+
+# Run the Streamlit app
+CMD streamlit run dashboard.py --server.port=$PORT --server.address=0.0.0.0

@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(explorer:*)",
+      "Bash(start \"d:\\AI_ABS_DTC\\DEMO_SOLUTION.html\")",
+      "Bash(start \"d:\\AI_ABS_DTC\\PRESENTATION.html\")",
+      "Bash(start \"d:\\AI_ABS_DTC\\FINAL_PRESENTATION.html\")",
+      "Bash(npm run build:*)"
+    ]
+  }
+}
